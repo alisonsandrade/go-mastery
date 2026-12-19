@@ -4,6 +4,8 @@ interface HeaderProps {
     completed: number;
     total: number;
     percent: number;
+    showNotesButton: boolean;
+    onGoHome: () => void;
     onOpenSync: () => void;
     onOpenNotes: () => void;
     onToggleSidebar: () => void;
@@ -13,6 +15,8 @@ export function Header({
     completed,
     total,
     percent,
+    showNotesButton,
+    onGoHome,
     onOpenSync,
     onOpenNotes,
     onToggleSidebar,
@@ -27,14 +31,14 @@ export function Header({
                 >
                     <Menu className="h-5 w-5" />
                 </button>
-                <div>
+                <button onClick={onGoHome} className="text-left">
                     <h1 className="text-sm font-bold tracking-tight text-white sm:text-base">
-                        Go<span className="text-sky-400">Forge</span>
+                        Go <span className="text-sky-400">Mastery</span>
                     </h1>
                     <p className="hidden text-xs text-slate-400 sm:block">
                         Trilha prática de Go · Do zero à produção
                     </p>
-                </div>
+                </button>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
@@ -50,13 +54,15 @@ export function Header({
                     </div>
                 </div>
 
-                <button
-                    onClick={onOpenNotes}
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-white"
-                >
-                    <NotebookPen className="h-4 w-4 text-sky-400" />
-                    <span className="hidden sm:inline">Anotações</span>
-                </button>
+                {showNotesButton && (
+                    <button
+                        onClick={onOpenNotes}
+                        className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-white"
+                    >
+                        <NotebookPen className="h-4 w-4 text-sky-400" />
+                        <span className="hidden sm:inline">Anotações</span>
+                    </button>
+                )}
 
                 <button
                     onClick={onOpenSync}
