@@ -1,0 +1,163 @@
+import type { ModuleMeta } from '../types/course';
+
+export const ROADMAP: ModuleMeta[] = [
+    {
+        id: '01-fundamentos',
+        order: 1,
+        title: 'Fundamentos da Linguagem',
+        summary: 'Tooling, sintaxe, memória e estruturas de dados essenciais.',
+        lessons: [
+            {
+                id: '01-fundamentos/01-ambiente-e-tooling',
+                title: 'Ambiente, Go Modules e Tooling',
+                description: 'go env, go.mod, estrutura cmd/internal/pkg, go fmt e go vet.',
+                mdPath: '01-fundamentos/01-ambiente-e-tooling.md',
+                estimatedMinutes: 45,
+            },
+            {
+                id: '01-fundamentos/02-sintaxe-tipos-e-ponteiros',
+                title: 'Sintaxe, Tipos e Ponteiros',
+                description: 'Variáveis, zero values, constantes, iota e passagem por valor.',
+                mdPath: '01-fundamentos/02-sintaxe-tipos-e-ponteiros.md',
+                estimatedMinutes: 60,
+            },
+            {
+                id: '01-fundamentos/03-controle-de-fluxo',
+                title: 'Controle de Fluxo e defer',
+                description: 'if com escopo curto, for, switch e semântica da pilha de defer.',
+                mdPath: '01-fundamentos/03-controle-de-fluxo.md',
+                estimatedMinutes: 45,
+            },
+            {
+                id: '01-fundamentos/04-arrays-slices-maps-structs',
+                title: 'Arrays, Slices, Maps e Structs',
+                description: 'Internals de slices (len/cap), mapas e modelagem com structs.',
+                mdPath: '01-fundamentos/04-arrays-slices-maps-structs.md',
+                estimatedMinutes: 75,
+            },
+        ],
+    },
+    {
+        id: '02-go-idiomatico',
+        order: 2,
+        title: 'Go Idiomático',
+        summary: 'Composição, interfaces implícitas, tratamento de erros e generics.',
+        lessons: [
+            {
+                id: '02-go-idiomatico/01-metodos-e-interfaces',
+                title: 'Métodos e Interfaces Implícitas',
+                description: 'Value vs Pointer receivers, duck typing e type assertions.',
+                mdPath: '02-go-idiomatico/01-metodos-e-interfaces.md',
+                estimatedMinutes: 60,
+            },
+            {
+                id: '02-go-idiomatico/02-tratamento-de-erros',
+                title: 'Tratamento de Erros Profissional',
+                description: 'errors.Is, errors.As, wrapping (%w), sentinel errors e panic/recover.',
+                mdPath: '02-go-idiomatico/02-tratamento-de-erros.md',
+                estimatedMinutes: 60,
+            },
+            {
+                id: '02-go-idiomatico/03-composicao-e-generics',
+                title: 'Composição e Generics',
+                description: 'Struct embedding, design de pacotes e uso pragmático de generics.',
+                mdPath: '02-go-idiomatico/03-composicao-e-generics.md',
+                estimatedMinutes: 50,
+            },
+        ],
+    },
+    {
+        id: '03-concorrencia',
+        order: 3,
+        title: 'Concorrência e Paralelismo',
+        summary: 'Goroutines, channels, sync, context e padrões de concorrência.',
+        lessons: [
+            {
+                id: '03-concorrencia/01-goroutines-e-scheduler',
+                title: 'Goroutines e o Scheduler GMP',
+                description: 'Como o runtime multiplexa goroutines em threads do SO.',
+                mdPath: '03-concorrencia/01-goroutines-e-scheduler.md',
+                estimatedMinutes: 50,
+            },
+            {
+                id: '03-concorrencia/02-channels-e-select',
+                title: 'Channels, Select e Leaks',
+                description: 'Buffered vs unbuffered, fechamento seguro e prevenção de deadlocks.',
+                mdPath: '03-concorrencia/02-channels-e-select.md',
+                estimatedMinutes: 75,
+            },
+            {
+                id: '03-concorrencia/03-sync-e-context',
+                title: 'Pacotes sync e context',
+                description: 'WaitGroup, Mutex, RWMutex, errgroup e cancelamento/timeout.',
+                mdPath: '03-concorrencia/03-sync-e-context.md',
+                estimatedMinutes: 60,
+            },
+            {
+                id: '03-concorrencia/04-padroes-concorrencia',
+                title: 'Worker Pools, Fan-in e Fan-out',
+                description: 'Padrões reais para processamento paralelo resiliente.',
+                mdPath: '03-concorrencia/04-padroes-concorrencia.md',
+                estimatedMinutes: 60,
+            },
+        ],
+    },
+    {
+        id: '04-backend-e-apis',
+        order: 4,
+        title: 'Engenharia de Backend & APIs',
+        summary: 'net/http, PostgreSQL, transações, migrations e arquitetura limpa.',
+        lessons: [
+            {
+                id: '04-backend-e-apis/01-http-nativo-e-json',
+                title: 'net/http, Middlewares e JSON',
+                description: 'Roteamento moderno (Go 1.22+), struct tags e validação.',
+                mdPath: '04-backend-e-apis/01-http-nativo-e-json.md',
+                estimatedMinutes: 75,
+            },
+            {
+                id: '04-backend-e-apis/02-postgresql-pgx-e-sqlc',
+                title: 'PostgreSQL, pgx, Transações e sqlc',
+                description: 'Pool de conexões, migrations, ACID e queries type-safe.',
+                mdPath: '04-backend-e-apis/02-postgresql-pgx-e-sqlc.md',
+                estimatedMinutes: 90,
+            },
+            {
+                id: '04-backend-e-apis/03-arquitetura-limpa-pragmatica',
+                title: 'Arquitetura Limpa Pragmática',
+                description: 'Handlers, Services, Repositories e injeção de dependência explícita.',
+                mdPath: '04-backend-e-apis/03-arquitetura-limpa-pragmatica.md',
+                estimatedMinutes: 60,
+            },
+        ],
+    },
+    {
+        id: '05-producao-e-projeto-final',
+        order: 5,
+        title: 'Qualidade, Produção e API de Finanças',
+        summary: 'Testes, segurança, observabilidade, Docker e o estudo de caso completo.',
+        lessons: [
+            {
+                id: '05-producao-e-projeto-final/01-testes-e-race-detector',
+                title: 'Testes Unitários, Integração e Race Detector',
+                description: 'Table-driven tests, httptest, mocks e go test -race.',
+                mdPath: '05-producao-e-projeto-final/01-testes-e-race-detector.md',
+                estimatedMinutes: 75,
+            },
+            {
+                id: '05-producao-e-projeto-final/02-seguranca-auth-e-slog',
+                title: 'Auth (JWT/RBAC), slog e Graceful Shutdown',
+                description: 'Argon2/bcrypt, refresh tokens e logs estruturados.',
+                mdPath: '05-producao-e-projeto-final/02-seguranca-auth-e-slog.md',
+                estimatedMinutes: 75,
+            },
+            {
+                id: '05-producao-e-projeto-final/03-projeto-final-api-financas',
+                title: 'Projeto Final: API de Finanças Pessoais',
+                description: 'Valores em int64 (centavos), transações ACID e worker de relatórios.',
+                mdPath: '05-producao-e-projeto-final/03-projeto-final-api-financas.md',
+                estimatedMinutes: 180,
+            },
+        ],
+    },
+];

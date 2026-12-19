@@ -1,0 +1,107 @@
+import { useState } from 'react';
+import { ROADMAP } from './data/roadmap';
+import type { LessonMeta } from './types/course';
+import { useProgress } from './hooks/useProgress';
+import { Header } from './components/layout/Header';
+import { Sidebar } from './components/layout/Sidebar';
+import { ScrollToTopButton } from './components/layout/ScrollToTopButton';
+import { MarkdownViewer } from './components/lesson/MarkdownViewer';
+import { LessonControls } from './components/lesson/LessonControls';
+import { NotesDrawer } from './components/lesson/NotesDrawer';
+import { SyncModal } from './components/sync/SyncModal';
+
+export function App() {
+  const firstLesson = ROADMAP[0].lessons[0];
+  const [activeLesson, setActiveLesson] = useState<LessonMeta>(firstLesson);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [syncOpen, setSyncOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+
+  const {
+    payload,
+    stats,
+    gistConfig,
+    syncing,
+    updateLesson,
+    replacePayload,
+    setGistConfig,
+    pushToGist,
+    pullFromGist,
+  } = useProgress();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+      <Header
+        completed={stats.completed}
+        total={stats.total}
+        percent={stats.percent}
+        onOpenSync={() => setSyncOpen(true)}
+        onOpenNotes={() => setNotesOpen(true)}
+        onToggleSidebar={() => setSidebarOpen(true)}
+      />
+
+      <div className="flex flex-1">
+        <Sidebar
+          modules={ROADMAP}
+          activeLessonId={activeLesson.id}
+          progressMap={payload.progress}
+          isOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+          onSelectLesson={(lesson) => {
+            setActiveLesson(lesson);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+
+        <main className="flex-1 overflow-y-auto px-4 py-8 lg:px-10">
+          <div className="mx-auto max-w-4xl">
+            <div className="mb-6">
+              <p className="text-xs font-medium uppercase tracking-wider text-sky-400">
+                ~{activeLesson.estimatedMinutes} min de estudo
+              </p>
+              <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+                {activeLesson.title}
+              </h2>
+              <p className="mt-1 text-sm text-slate-400">
+                {activeLesson.description}
+              </p>
+            </div>
+
+            <MarkdownViewer mdPath={activeLesson.mdPath} />
+
+            <LessonControls
+              lessonId={activeLesson.id}
+              progress={payload.progress[activeLesson.id]}
+              onChange={updateLesson}
+            />
+          </div>
+        </main>
+      </div>
+
+      <ScrollToTopButton />
+
+      <NotesDrawer
+        isOpen={notesOpen}
+        lessonId={activeLesson.id}
+        lessonTitle={activeLesson.title}
+        progress={payload.progress[activeLesson.id]}
+        onClose={() => setNotesOpen(false)}
+        onChange={updateLesson}
+      />
+
+      <SyncModal
+        isOpen={syncOpen}
+        payload={payload}
+        gistConfig={gistConfig}
+        syncing={syncing}
+        onClose={() => setSyncOpen(false)}
+        onImport={replacePayload}
+        onSaveGistConfig={setGistConfig}
+        onPushGist={pushToGist}
+        onPullGist={pullFromGist}
+      />
+    </div>
+  );
+}
+
+export default App;
