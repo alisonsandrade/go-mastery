@@ -42,6 +42,29 @@ export function SyncModal({
         filename: filename.trim() || 'go-mastery-progress.json',
     };
 
+    function updateConfig(
+        field: keyof GistConfig,
+        value: string
+    ): void {
+        if (field === 'token') setToken(value);
+        if (field === 'gistId') setGistId(value);
+        if (field === 'filename') setFilename(value);
+
+        const nextConfig = {
+            ...currentCfg,
+            [field]: value.trim(),
+        };
+        if (field === 'filename' && !nextConfig.filename) {
+            nextConfig.filename = 'go-mastery-progress.json';
+        }
+
+        try {
+            onSaveGistConfig(nextConfig);
+        } catch {
+            setMessage('Não foi possível salvar as configurações neste navegador.');
+        }
+    }
+
     async function handlePush() {
         try {
             setMessage(null);
@@ -133,7 +156,7 @@ export function SyncModal({
                         <input
                             type="password"
                             value={token}
-                            onChange={(e) => setToken(e.target.value)}
+                            onChange={(e) => updateConfig('token', e.target.value)}
                             placeholder="ghp_... (GitHub Token)"
                             className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 outline-none focus:border-sky-500"
                         />
@@ -141,14 +164,14 @@ export function SyncModal({
                             <input
                                 type="text"
                                 value={gistId}
-                                onChange={(e) => setGistId(e.target.value)}
+                                onChange={(e) => updateConfig('gistId', e.target.value)}
                                 placeholder="Gist ID (vazio = criar novo)"
                                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 outline-none focus:border-sky-500"
                             />
                             <input
                                 type="text"
                                 value={filename}
-                                onChange={(e) => setFilename(e.target.value)}
+                                onChange={(e) => updateConfig('filename', e.target.value)}
                                 placeholder="go-mastery-progress.json"
                                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 outline-none focus:border-sky-500"
                             />
