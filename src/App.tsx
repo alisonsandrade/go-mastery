@@ -9,6 +9,7 @@ import { WelcomeView } from './components/layout/WelcomeView';
 import { ScrollToTopButton } from './components/layout/ScrollToTopButton';
 import { MarkdownViewer } from './components/lesson/MarkdownViewer';
 import { LessonControls } from './components/lesson/LessonControls';
+import { LessonNavigation } from './components/lesson/LessonNavigation';
 import { NotesDrawer } from './components/lesson/NotesDrawer';
 import { SyncModal } from './components/sync/SyncModal';
 
@@ -49,6 +50,17 @@ export function App() {
       selectLesson(mod.lessons[0]);
     }
   };
+
+  const allLessons = ROADMAP.flatMap((module) => module.lessons);
+  const activeLessonIndex = activeLesson
+    ? allLessons.findIndex((lesson) => lesson.id === activeLesson.id)
+    : -1;
+  const previousLesson =
+    activeLessonIndex > 0 ? allLessons[activeLessonIndex - 1] : null;
+  const nextLesson =
+    activeLessonIndex >= 0 && activeLessonIndex < allLessons.length - 1
+      ? allLessons[activeLessonIndex + 1]
+      : null;
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -110,6 +122,12 @@ export function App() {
                 progress={payload.progress[activeLesson.id]}
                 onChange={updateLesson}
               />
+
+              <LessonNavigation
+                previousLesson={previousLesson}
+                nextLesson={nextLesson}
+                onSelectLesson={selectLesson}
+              />
             </div>
           ) : (
             <WelcomeView
@@ -138,17 +156,19 @@ export function App() {
         />
       )}
 
-      <SyncModal
-        isOpen={syncOpen}
-        payload={payload}
-        gistConfig={gistConfig}
-        syncing={syncing}
-        onClose={() => setSyncOpen(false)}
-        onImport={replacePayload}
-        onSaveGistConfig={setGistConfig}
-        onPushGist={pushToGist}
-        onPullGist={pullFromGist}
-      />
+      {syncOpen && (
+        <SyncModal
+          isOpen
+          payload={payload}
+          gistConfig={gistConfig}
+          syncing={syncing}
+          onClose={() => setSyncOpen(false)}
+          onImport={replacePayload}
+          onSaveGistConfig={setGistConfig}
+          onPushGist={pushToGist}
+          onPullGist={pullFromGist}
+        />
+      )}
     </div>
   );
 }
